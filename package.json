@@ -5,6 +5,7 @@
   "description": "App locale di outreach commerciale per Acanfora Morgan (Scafati/Pompei). Ricerca contatti, genera messaggi WhatsApp personalizzati e traccia le conversioni — senza mai inviare nulla in automatico.",
   "scripts": {
     "dev": "next dev",
+    "dev:lan": "next dev -H 0.0.0.0",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",

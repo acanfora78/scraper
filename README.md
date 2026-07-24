@@ -26,7 +26,19 @@ WhatsApp con il messaggio **già scritto ma non ancora inviato** — l'ultimo ta
 > Su Windows può servire "Desktop development with C++" (Visual Studio Build
 > Tools); su macOS gli Xcode Command Line Tools (`xcode-select --install`).
 
-## Avvio rapido
+## Avvio con doppio click (il modo più semplice)
+
+Ti serve solo **Node.js installato** (vedi Requisiti). Poi:
+
+- **Windows** → doppio click su **`avvia.bat`**
+- **macOS** → doppio click su **`avvia.command`**
+  (la prima volta: tasto destro → *Apri* per superare l'avviso di sicurezza)
+
+Al primo avvio installa tutto da solo, carica i contatti di esempio e **apre il
+browser** su `http://localhost:3000`. Dalla seconda volta parte in pochi secondi.
+Per chiudere l'app basta chiudere la finestra nera del terminale.
+
+## Avvio da terminale (in alternativa)
 
 ```bash
 # 1. Installa le dipendenze
@@ -39,8 +51,17 @@ npm run seed
 npm run dev
 ```
 
-Apri **http://localhost:3000** nel browser. Da smartphone, sulla stessa rete
-Wi‑Fi, usa `http://<ip-del-tuo-pc>:3000` (l'interfaccia è responsive).
+Apri **http://localhost:3000** nel browser.
+
+## Usarla dal telefono (stessa rete Wi‑Fi)
+
+```bash
+npm run dev:lan
+```
+
+Poi dal cellulare apri `http://<ip-del-tuo-pc>:3000` (l'IP del PC lo trovi con
+`ipconfig` su Windows o `ifconfig`/Impostazioni di rete su Mac). L'interfaccia è
+responsive.
 
 ## Funzionalità
 
@@ -118,6 +139,7 @@ contatti_scafati_seed.csv  Dataset di esempio
 | Comando | Cosa fa |
 | --- | --- |
 | `npm run dev` | Avvia l'app in locale (hot reload) |
+| `npm run dev:lan` | Come sopra, ma raggiungibile dal telefono sulla stessa Wi‑Fi |
 | `npm run build` && `npm start` | Build e avvio in produzione locale |
 | `npm run seed` | Importa `contatti_scafati_seed.csv` |
 | `npm run import:csv -- file.csv` | Importa un CSV a scelta |
