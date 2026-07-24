@@ -1,0 +1,30 @@
+{
+  "name": "outreach-scafati",
+  "version": "1.0.0",
+  "private": true,
+  "description": "App locale di outreach commerciale per Acanfora Morgan (Scafati/Pompei). Ricerca contatti, genera messaggi WhatsApp personalizzati e traccia le conversioni — senza mai inviare nulla in automatico.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "import:csv": "tsx scripts/import-csv.ts",
+    "seed": "tsx scripts/import-csv.ts contatti_scafati_seed.csv"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "next": "^14.2.35",
+    "papaparse": "^5.4.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^20.14.0",
+    "@types/papaparse": "^5.3.15",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.5.4"
+  }
+}

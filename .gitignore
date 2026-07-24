@@ -1,0 +1,31 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# database locale (SQLite) — i dati restano solo sul tuo computer
+/data/*.db
+/data/*.db-shm
+/data/*.db-wal
+
+# produzione
+/build
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ambiente locale
+.env*.local
+.DS_Store
+
+# ide
+.vscode/*
+!.vscode/extensions.json
+.idea
