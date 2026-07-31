@@ -8,10 +8,8 @@
 /out/
 next-env.d.ts
 
-# database locale (SQLite) — i dati restano solo sul tuo computer
-/data/*.db
-/data/*.db-shm
-/data/*.db-wal
+# typescript
+*.tsbuildinfo
 
 # produzione
 /build

@@ -1,11 +1,47 @@
-import type { Metadata } from "next";
-import Link from "next/link";
+import type { Metadata, Viewport } from "next";
+import { Bebas_Neue, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import SmoothScrollProvider from "@/components/SmoothScrollProvider";
+import CustomCursor from "@/components/CustomCursor";
+import Navbar from "@/components/Navbar";
+
+const display = Bebas_Neue({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-display",
+  display: "swap",
+});
+
+const sans = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Outreach Scafati — Acanfora Morgan",
+  title: "VLC Padel Club — Il miglior club di padel d'Italia",
   description:
-    "Strumento interno di outreach commerciale: contatti, messaggi WhatsApp personalizzati e tracker conversioni.",
+    "Campi indoor e outdoor di ultima generazione, academy con maestri certificati, tornei tutto l'anno. Prenota il tuo campo a VLC Padel Club.",
+  metadataBase: new URL("https://vlcpadelclub.it"),
+  openGraph: {
+    title: "VLC Padel Club",
+    description:
+      "L'esperienza padel più esclusiva d'Italia. Campi premium, academy, tornei, community.",
+    type: "website",
+    locale: "it_IT",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#050807",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -14,26 +50,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="it">
+    <html lang="it" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body>
-        <header className="topbar">
-          <div className="topbar-inner">
-            <Link href="/" className="brand">
-              📇 Outreach <span className="brand-accent">Scafati</span>
-            </Link>
-            <nav className="nav">
-              <Link href="/">Dashboard</Link>
-              <Link href="/oggi">Oggi</Link>
-              <Link href="/import">Import</Link>
-              <a href="/api/export">Export CSV</a>
-            </nav>
-          </div>
-        </header>
-        <main className="main">{children}</main>
-        <footer className="footer">
-          Strumento interno · nessun invio automatico · l&apos;ultimo tap
-          &quot;invia&quot; lo fai sempre tu dentro WhatsApp
-        </footer>
+        <SmoothScrollProvider>
+          <CustomCursor />
+          <Navbar />
+          {children}
+        </SmoothScrollProvider>
       </body>
     </html>
   );

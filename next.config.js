@@ -1,9 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  // better-sqlite3 è un modulo nativo: va tenuto fuori dal bundle del server
-  experimental: {
-    serverComponentsExternalPackages: ["better-sqlite3"],
+  transpilePackages: ["three", "@react-three/fiber", "@react-three/drei"],
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "images.unsplash.com" },
+      { protocol: "https", hostname: "**.supabase.co" },
+    ],
   },
 };
 
